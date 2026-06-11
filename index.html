@@ -23,10 +23,10 @@
         .font-script { font-family: 'Alex Brush', cursive; }
         
         .glow-gold {
-            text-shadow: 0 0 12px rgba(212, 175, 55, 0.6), 0 0 30px rgba(212, 175, 55, 0.3);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.7), 0 0 35px rgba(212, 175, 55, 0.4);
         }
         .glow-red {
-            text-shadow: 0 0 15px rgba(227, 24, 55, 0.8), 0 0 40px rgba(227, 24, 55, 0.4);
+            text-shadow: 0 0 20px rgba(227, 24, 55, 0.9), 0 0 50px rgba(227, 24, 55, 0.5);
         }
 
         .premium-btn {
@@ -48,8 +48,8 @@
             50% { opacity: 1; transform: scale(1.02); }
         }
 
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-thumb { background: #60000a; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #60000a; border-radius: 10px; }
     </style>
 </head>
 <body class="text-white antialiased overflow-hidden h-screen" id="main-body">
@@ -61,9 +61,9 @@
     <div id="curtain-stage" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0 bg-black/40 z-10 pointer-events-none"></div>
         <div id="curtain-trigger-zone" class="relative z-30 text-center px-4">
-            <p class="text-rose-300 tracking-[0.5em] uppercase text-[10px] mb-2 animate-pulse">— THE QUEEN IS READY —</p>
-            <h2 class="font-script text-5xl text-amber-400 glow-gold mb-10">Mayar's Wild Henna</h2>
-            <button id="open-curtain-btn" class="pulse-ambient px-10 py-3.5 bg-gradient-to-r from-[#70000e] to-[#c9122b] text-white text-[10px] font-bold tracking-[0.3em] uppercase rounded-full cursor-pointer border border-pink-500/20 shadow-[0_0_25px_rgba(197,18,43,0.3)]">
+            <p class="text-rose-300 tracking-[0.5em] uppercase text-xs mb-3 animate-pulse">— THE QUEEN IS READY —</p>
+            <h2 class="font-script text-6xl text-amber-400 glow-gold mb-12">Mayar's Wild Henna</h2>
+            <button id="open-curtain-btn" class="pulse-ambient px-12 py-4 bg-gradient-to-r from-[#70000e] to-[#c9122b] text-white text-xs font-bold tracking-[0.3em] uppercase rounded-full cursor-pointer border border-pink-500/20 shadow-[0_0_30px_rgba(197,18,43,0.5)]">
                 Open🔥
             </button>
         </div>
@@ -71,178 +71,181 @@
         <div id="curtain-right" class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#120002] via-[#3d0202] to-[#700008] z-20 origin-right"></div>
     </div>
 
-    <!-- STAGE 2: MOBILE-FIRST 3-COLUMN SIDEKICK PORTAL -->
-    <!-- تم تعديل pointer-events-none هنا لتصبح pointer-events-auto عند تفعيلها -->
-    <div id="mega-festival-portal" class="relative w-full min-h-screen opacity-0 pointer-events-none hidden z-40 pb-16">
+    <!-- STAGE 2: MOBILE-FIRST CENTERED CONTENT FLOW -->
+    <div id="mega-festival-portal" class="relative w-full min-h-screen opacity-0 pointer-events-none hidden z-40 pb-24">
         
-        <!-- هنا شيلنا الـ pointer-events-none تماماً عشان الزراير تشتغل -->
-        <div class="w-full grid grid-cols-12 gap-1 px-1 pt-8 relative">
+        <!-- Main Elegant Container -->
+        <div class="max-w-xl mx-auto px-4 pt-12 relative pointer-events-auto">
             
-            <!-- LEFT COLUMN: THE LADIES SQUAD -->
-            <div class="col-span-3 flex flex-col items-center justify-start pt-14 space-y-4 sticky top-4 h-[85vh] pointer-events-none z-20">
-                <!-- Zaghrouta Girl -->
-                <div class="relative w-full flex flex-col items-center scale-90">
-                    <div id="zaghrouta-wave-1" class="text-[7px] text-amber-400 font-bold opacity-0 whitespace-nowrap mb-0.5">كلوووش!🔥</div>
-                    <div id="zaghrouta-wave-2" class="text-[7px] text-pink-400 font-bold opacity-0 whitespace-nowrap mb-1">ولولولوش!💋</div>
-                    
-                    <svg id="girl-zaghrouta" class="w-[90%] h-auto filter drop-shadow-[0_8px_15px_rgba(0,0,0,0.6)]" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="50" cy="35" r="15" fill="#fcd34d"/>
-                        <ellipse cx="44" cy="40" rx="3" ry="5" fill="#000"/>
-                        <path d="M35,20 C45,5 55,5 65,20" stroke="#b91c1c" stroke-width="3" fill="none"/>
-                        <path d="M25,80 L75,80 L85,150 L15,150 Z" fill="#be123c"/>
-                        <g id="zaghrouta-hand">
-                            <path d="M25,80 Q15,55 38,42" stroke="#fcd34d" stroke-width="5" stroke-linecap="round" fill="none"/>
-                        </g>
-                    </svg>
-                </div>
-
-                <!-- Dancing Bride -->
-                <svg id="sexy-bride-svg" class="w-[105%] h-auto filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="100" cy="55" r="42" fill="#050505"/>
-                    <rect x="58" y="55" width="84" height="180" rx="42" fill="#050505"/>
-                    <circle cx="100" cy="65" r="25" fill="#fcd34d"/>
-                    <path d="M80,46 L92,32 L100,42 L108,32 L120,46 Z" fill="url(#premiumGold)"/>
-                    <path d="M94,80 Q100,88 106,80 Q100,83 94,80" fill="#e31837"/>
-                    <rect x="94" y="85" width="12" height="18" fill="#fcd34d"/>
-                    <path d="M82,102 L118,102 L124,145 L112,190 L88,190 L76,145 Z" fill="#fcd34d"/>
-                    <path d="M82,102 Q100,118 118,102 L121,124 Q100,138 79,124 Z" fill="#e31837"/>
-                    <g id="bride-hip-group">
-                        <path d="M85,182 L115,182 L134,295 L66,295 Z" fill="url(#crimsonBodyGrad)"/>
-                        <path d="M82,183 Q100,198 118,183" stroke="url(#premiumGold)" stroke-width="3.5" fill="none"/>
-                    </g>
-                    <g id="left-arm" transform="translate(80, 104)"><path d="M0,0 C-22,-15 -32,-42 -18,-62" stroke="#fcd34d" stroke-width="7" stroke-linecap="round" fill="none"/></g>
-                    <g id="right-arm" transform="translate(120, 104)"><path d="M0,0 C22,-15 C32,-42 18,-62" stroke="#fcd34d" stroke-width="7" stroke-linecap="round" fill="none"/></g>
-                    <defs>
-                        <linearGradient id="crimsonBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#e31837;" /><stop offset="100%" style="stop-color:#1c0002;" /></linearGradient>
-                        <linearGradient id="premiumGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#fbbf24;" /><stop offset="50%" style="stop-color:#d97706;" /><stop offset="100%" style="stop-color:#92400e;" /></linearGradient>
-                    </defs>
-                </svg>
-            </div>
-
-            <!-- CENTER COLUMN: MAIN SCROLLABLE INVITE TEXT -->
-            <!-- ضيفنا هنا pointer-events-auto عشان الزراير تقبل كليك -->
-            <main class="col-span-6 text-center space-y-11 px-0.5 z-10 pt-4 pointer-events-auto">
+            <main class="text-center space-y-14">
                 
                 <!-- Header -->
-                <section class="space-y-1">
-                    <h1 class="font-script text-[44px] text-amber-400 glow-gold block">She Said Yes!</h1>
-                    <p id="typewriter-title" class="text-[7px] tracking-[0.25em] uppercase text-rose-300 font-bold h-3"></p>
+                <section class="space-y-2">
+                    <h1 class="font-script text-6xl text-amber-400 glow-gold block">She Said Yes!</h1>
+                    <p id="typewriter-title" class="text-[11px] tracking-[0.25em] uppercase text-rose-300 font-bold min-h-4"></p>
+                </section>
+
+                <!-- CENTERED DANCERS PART 1: THE LADIES SQUAD -->
+                <section class="flex justify-center items-center gap-6 py-4 bg-black/10 rounded-2xl border border-rose-500/5 max-w-sm mx-auto">
+                    <!-- Zaghrouta Girl -->
+                    <div class="w-1/3 flex flex-col items-center">
+                        <div id="zaghrouta-wave-1" class="text-[10px] text-amber-400 font-bold opacity-0 whitespace-nowrap mb-0.5">كلوووش!🔥</div>
+                        <div id="zaghrouta-wave-2" class="text-[10px] text-pink-400 font-bold opacity-0 whitespace-nowrap mb-1">ولولولوش!💋</div>
+                        
+                        <svg id="girl-zaghrouta" class="w-full h-auto filter drop-shadow-[0_8px_15px_rgba(0,0,0,0.6)]" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="35" r="15" fill="#fcd34d"/>
+                            <ellipse cx="44" cy="40" rx="3" ry="5" fill="#000"/>
+                            <path d="M35,20 C45,5 55,5 65,20" stroke="#b91c1c" stroke-width="3" fill="none"/>
+                            <path d="M25,80 L75,80 L85,150 L15,150 Z" fill="#be123c"/>
+                            <g id="zaghrouta-hand">
+                                <path d="M25,80 Q15,55 38,42" stroke="#fcd34d" stroke-width="5" stroke-linecap="round" fill="none"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Dancing Bride -->
+                    <div class="w-1/2">
+                        <svg id="sexy-bride-svg" class="w-full h-auto filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="55" r="42" fill="#050505"/>
+                            <rect x="58" y="55" width="84" height="180" rx="42" fill="#050505"/>
+                            <circle cx="100" cy="65" r="25" fill="#fcd34d"/>
+                            <path d="M80,46 L92,32 L100,42 L108,32 L120,46 Z" fill="url(#premiumGold)"/>
+                            <path d="M94,80 Q100,88 106,80 Q100,83 94,80" fill="#e31837"/>
+                            <rect x="94" y="85" width="12" height="18" fill="#fcd34d"/>
+                            <path d="M82,102 L118,102 L124,145 L112,190 L88,190 L76,145 Z" fill="#fcd34d"/>
+                            <path d="M82,102 Q100,118 118,102 L121,124 Q100,138 79,124 Z" fill="#e31837"/>
+                            <g id="bride-hip-group">
+                                <path d="M85,182 L115,182 L134,295 L66,295 Z" fill="url(#crimsonBodyGrad)"/>
+                                <path d="M82,183 Q100,198 118,183" stroke="url(#premiumGold)" stroke-width="3.5" fill="none"/>
+                            </g>
+                            <g id="left-arm" transform="translate(80, 104)"><path d="M0,0 C-22,-15 -32,-42 -18,-62" stroke="#fcd34d" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+                            <g id="right-arm" transform="translate(120, 104)"><path d="M0,0 C22,-15 C32,-42 18,-62" stroke="#fcd34d" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+                            <defs>
+                                <linearGradient id="crimsonBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#e31837;" /><stop offset="100%" style="stop-color:#1c0002;" /></linearGradient>
+                                <linearGradient id="premiumGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#fbbf24;" /><stop offset="50%" style="stop-color:#d97706;" /><stop offset="100%" style="stop-color:#92400e;" /></linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
                 </section>
 
                 <!-- Logistics Box -->
-                <section class="space-y-3">
-                    <span class="text-[7px] tracking-[0.35em] text-rose-400 font-bold block uppercase">— THE VIP CELEBRATION —</span>
-                    <h2 class="font-script text-[34px] text-white glow-red leading-none">Mayar's Henna Festival</h2>
-                    <p class="text-pink-100/90 font-light text-[10px] leading-relaxed">
+                <section class="space-y-4">
+                    <span class="text-xs tracking-[0.35em] text-rose-400 font-bold block uppercase">— THE VIP CELEBRATION —</span>
+                    <h2 class="font-script text-5xl text-white glow-red leading-none">Mayar's Henna Festival</h2>
+                    <p class="text-pink-100/90 font-light text-sm md:text-base leading-relaxed max-w-md mx-auto">
                         Join us to celebrate a night full of chaos, love & unforgettable memories. 💋🥂🔥
                     </p>
                 </section>
 
                 <!-- Wedding Details Frame -->
-                <section class="py-3.5 border-y border-rose-500/10 space-y-3 text-[9px] tracking-wider text-pink-100">
-                    <div class="space-y-0.5">
-                        <span class="text-amber-400 font-bold block text-[8px]">WHEN</span>
-                        <span class="font-medium block">THURSDAY, JULY 16, 2026</span>
-                        <span class="text-[8px] text-pink-300/60">8:00 PM ONWARDS</span>
+                <section class="py-6 border-y border-rose-500/20 space-y-5 text-xs md:text-sm tracking-wider text-pink-100 bg-black/10 rounded-xl">
+                    <div class="space-y-1">
+                        <span class="text-amber-400 font-bold block text-xs tracking-[0.2em]">WHEN</span>
+                        <span class="font-semibold block text-sm">THURSDAY, JULY 16, 2026</span>
+                        <span class="text-xs text-pink-300/80">8:00 PM ONWARDS</span>
                     </div>
-                    <div class="space-y-0.5">
-                        <span class="text-amber-400 font-bold block text-[8px]">WHERE</span>
-                        <span class="font-medium block">THE GRAND VELVET LOUNGE, CAIRO</span>
+                    <div class="space-y-1">
+                        <span class="text-amber-400 font-bold block text-xs tracking-[0.2em]">WHERE</span>
+                        <span class="font-semibold block text-sm">THE GRAND VELVET LOUNGE, CAIRO</span>
                     </div>
-                    <div class="pt-0.5">
-                        <span class="text-rose-400 font-bold block text-[8px]">DRESS CODE</span>
-                        <span class="font-semibold text-amber-300 block text-[8px]">CRIMSON RED & GOLD LUXURY 💋</span>
+                    <div class="pt-1">
+                        <span class="text-rose-400 font-bold block text-xs tracking-[0.2em]">DRESS CODE</span>
+                        <span class="font-bold text-amber-300 block text-sm tracking-wide">CRIMSON RED & GOLD LUXURY 💋</span>
+                    </div>
+                </section>
+
+                <!-- CENTERED DANCERS PART 2: THE CELEBRATION BAND -->
+                <section class="flex justify-center items-center gap-8 py-4 bg-black/10 rounded-2xl border border-rose-500/5 max-w-sm mx-auto">
+                    <!-- Tabla Musician -->
+                    <div class="w-2/5">
+                        <svg class="w-full h-auto filter drop-shadow-[0_10px_15px_rgba(0,0,0,0.7)]" viewBox="0 0 150 260" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="75" cy="45" r="18" fill="#fcd34d"/>
+                            <path d="M60,45 Q75,54 90,45" stroke="#1e293b" stroke-width="2" fill="none"/>
+                            <path d="M62,30 L88,30 L84,12 L66,12 Z" fill="#991b1b"/>
+                            <path d="M40,100 C40,100 25,180 20,250 L130,250 C125,180 110,100 110,100 Z" fill="#1e293b"/>
+                            <g id="live-tabla" transform="translate(42, 85)">
+                                <path d="M5,12 L61,12 C61,12 55,45 48,75 L38,125 L28,125 L18,75 C11,45 5,12 5,12 Z" fill="url(#premiumGold)" stroke="#92400e" stroke-width="1"/>
+                                <ellipse cx="33" cy="12" rx="28" ry="7" fill="#f8fafc" stroke="#475569"/>
+                            </g>
+                            <g id="live-tabla-arm"><path d="M105,105 C90,85 65,70 55,88" stroke="#fcd34d" stroke-width="8" stroke-linecap="round" fill="none"/></g>
+                        </svg>
+                    </div>
+
+                    <!-- Mizmar Player -->
+                    <div class="w-2/5">
+                        <svg class="w-full h-auto filter drop-shadow-[0_10px_15px_rgba(0,0,0,0.7)]" viewBox="0 0 150 260" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="75" cy="45" r="18" fill="#fcd34d"/>
+                            <ellipse cx="75" cy="30" rx="22" ry="8" fill="#ffffff"/>
+                            <path d="M40,100 L110,100 L125,250 L25,250 Z" fill="#0f172a"/>
+                            <g id="live-mizmar" transform="translate(75, 52) rotate(22)">
+                                <line x1="0" y1="0" x2="0" y2="80" stroke="#78350f" stroke-width="4.5"/>
+                                <path d="M-10,75 L10,75 L16,95 L-16,95 Z" fill="url(#premiumGold)"/>
+                            </g>
+                            <path d="M45,105 C55,90 75,75 80,70" stroke="#fcd34d" stroke-width="7" stroke-linecap="round" fill="none"/>
+                        </svg>
                     </div>
                 </section>
 
                 <!-- Maps Action -->
-                <section class="px-1">
-                    <button class="premium-btn w-full py-2.5 rounded-full text-[8px] tracking-widest uppercase font-bold cursor-pointer" onclick="alert('Opening Google Maps... 📍')">
+                <section class="px-2">
+                    <button class="premium-btn w-full py-3.5 rounded-full text-xs tracking-widest uppercase font-bold cursor-pointer" onclick="alert('Opening Google Maps... 📍')">
                         📍 Open Google Maps
                     </button>
                 </section>
 
                 <!-- Countdown Clocks -->
-                <section class="space-y-2">
-                    <span class="text-[7px] tracking-widest text-pink-300/60 block uppercase font-bold">COUNTDOWN UNTIL CHAOS</span>
-                    <div class="flex justify-center gap-3 text-white">
-                        <div><span id="days" class="block text-lg font-bold text-amber-400">00</span><span class="text-[6.5px] text-pink-300/40 uppercase tracking-widest">Days</span></div>
-                        <div><span id="hours" class="block text-lg font-bold text-amber-400">00</span><span class="text-[6.5px] text-pink-300/40 uppercase tracking-widest">Hrs</span></div>
-                        <div><span id="minutes" class="block text-lg font-bold text-amber-400">00</span><span class="text-[6.5px] text-pink-300/40 uppercase tracking-widest">Mins</span></div>
-                        <div><span id="seconds" class="block text-lg font-bold text-amber-400">00</span><span class="text-[6.5px] text-pink-300/40 uppercase tracking-widest">Secs</span></div>
+                <section class="space-y-3 bg-black/10 py-4 rounded-xl">
+                    <span class="text-xs tracking-widest text-pink-300/80 block uppercase font-bold">COUNTDOWN UNTIL CHAOS</span>
+                    <div class="flex justify-center gap-6 text-white">
+                        <div><span id="days" class="block text-3xl md:text-4xl font-bold text-amber-400">00</span><span class="text-[9px] text-pink-300/50 uppercase tracking-widest">Days</span></div>
+                        <div><span id="hours" class="block text-3xl md:text-4xl font-bold text-amber-400">00</span><span class="text-[9px] text-pink-300/50 uppercase tracking-widest">Hrs</span></div>
+                        <div><span id="minutes" class="block text-3xl md:text-4xl font-bold text-amber-400">00</span><span class="text-[9px] text-pink-300/50 uppercase tracking-widest">Mins</span></div>
+                        <div><span id="seconds" class="block text-3xl md:text-4xl font-bold text-amber-400">00</span><span class="text-[9px] text-pink-300/50 uppercase tracking-widest">Secs</span></div>
                     </div>
                 </section>
 
                 <!-- SPIN THE WHEEL SECTION -->
-                <section class="space-y-4 py-6 bg-black/20 rounded-2xl border border-amber-500/10">
-                    <span class="text-[8px] tracking-widest text-amber-400 font-bold block uppercase">🎰 Henna Destiny Wheel</span>
+                <section class="space-y-5 py-8 bg-black/20 rounded-2xl border border-amber-500/20">
+                    <span class="text-xs tracking-widest text-amber-400 font-bold block uppercase">🎰 Henna Destiny Wheel</span>
                     <div class="relative flex justify-center items-center">
-                        <div id="wheel" class="w-40 h-40 rounded-full border-4 border-amber-500 flex items-center justify-center relative overflow-hidden transition-transform duration-[4000ms] cubic-bezier(0.1, 0, 0.1, 1)">
+                        <div id="wheel" class="w-48 h-48 rounded-full border-4 border-amber-500 flex items-center justify-center relative overflow-hidden transition-transform duration-[4000ms] cubic-bezier(0.1, 0, 0.1, 1)">
                             <div class="absolute inset-0" style="background: conic-gradient(#70000e 0deg 60deg, #c9122b 60deg 120deg, #70000e 120deg 180deg, #c9122b 180deg 240deg, #70000e 240deg 300deg, #c9122b 300deg 360deg);"></div>
-                            <div class="z-10 text-[6px] font-bold text-white text-center">SPIN TO WIN</div>
+                            <div class="z-10 text-[9px] font-bold text-white text-center bg-black/40 px-2 py-1 rounded-md">SPIN TO WIN</div>
                         </div>
-                        <div class="absolute top-0 w-4 h-4 bg-amber-400 z-20" style="clip-path: polygon(50% 100%, 0 0, 100% 0);"></div>
+                        <div class="absolute top-0 w-5 h-5 bg-amber-400 z-20" style="clip-path: polygon(50% 100%, 0 0, 100% 0);"></div>
                     </div>
-                    <button onclick="spinWheel()" class="premium-btn px-6 py-2 rounded-full text-[8px] font-bold uppercase tracking-widest relative z-30 cursor-pointer">Spin 🎲</button>
+                    <button onclick="spinWheel()" class="premium-btn px-8 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest relative z-30 cursor-pointer">Spin 🎲</button>
                 </section>
 
                 <!-- DANCE BATTLE COUNTER -->
-                <section class="p-4 border border-rose-500/20 rounded-xl bg-gradient-to-b from-transparent to-rose-950/30">
-                    <span class="text-[8px] tracking-widest text-rose-300 font-bold block mb-4 uppercase">💃 The Great Dance Battle 🕺</span>
+                <section class="p-6 border border-rose-500/20 rounded-2xl bg-gradient-to-b from-transparent to-rose-950/30">
+                    <span class="text-xs tracking-widest text-rose-300 font-bold block mb-4 uppercase">💃 The Great Dance Battle 🕺</span>
                     <div class="flex justify-around items-center">
                         <div class="text-center">
-                            <p class="text-[7px] text-pink-300 mb-1">TEAM MAYAR</p>
-                            <div id="score-mayar" class="text-2xl font-bold text-amber-400">0</div>
-                            <button onclick="vote('mayar')" class="mt-2 bg-pink-600 px-3 py-1 rounded-full text-[6px] uppercase cursor-pointer relative z-30">Vote</button>
+                            <p class="text-[10px] text-pink-300 mb-1 tracking-wide">TEAM MAYAR</p>
+                            <div id="score-mayar" class="text-3xl font-bold text-amber-400">0</div>
+                            <button onclick="vote('mayar')" class="mt-2 bg-pink-600 px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-wider cursor-pointer relative z-30 shadow-md">Vote</button>
                         </div>
-                        <div class="text-xl font-script text-white opacity-50">vs</div>
+                        <div class="text-2xl font-script text-white opacity-50">vs</div>
                         <div class="text-center">
-                            <p class="text-[7px] text-pink-300 mb-1">TEAM GROOM</p>
-                            <div id="score-groom" class="text-2xl font-bold text-white">0</div>
-                            <button onclick="vote('groom')" class="mt-2 bg-gray-700 px-3 py-1 rounded-full text-[6px] uppercase cursor-pointer relative z-30">Vote</button>
+                            <p class="text-[10px] text-pink-300 mb-1 tracking-wide">TEAM GROOM</p>
+                            <div id="score-groom" class="text-3xl font-bold text-white">0</div>
+                            <button onclick="vote('groom')" class="mt-2 bg-gray-700 px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-wider cursor-pointer relative z-30 shadow-md">Vote</button>
                         </div>
                     </div>
                 </section>
 
                 <!-- DJ Request Terminal -->
-                <section class="space-y-2">
-                    <p class="text-[8px] text-pink-200/60 tracking-wider">🎵 Request your track directly to the DJ Booth:</p>
-                    <div class="flex bg-black/30 border border-rose-500/10 rounded-full p-1 pl-2.5">
-                        <input type="text" placeholder="Song Name..." class="flex-1 bg-transparent text-[9px] text-white focus:outline-none placeholder-rose-900/50 w-full min-w-0">
-                        <button onclick="alert('Track Sent To DJ Booth! 🥂')" class="px-3.5 py-1.5 bg-gradient-to-r from-[#991b1b] to-[#b91c1c] text-white text-[7.5px] font-bold uppercase rounded-full tracking-wider cursor-pointer">Send</button>
+                <section class="space-y-3">
+                    <p class="text-xs text-pink-200/70 tracking-wider">🎵 Request your track directly to the DJ Booth:</p>
+                    <div class="flex bg-black/30 border border-rose-500/20 rounded-full p-1.5 pl-4">
+                        <input type="text" placeholder="Song Name..." class="flex-1 bg-transparent text-xs text-white focus:outline-none placeholder-rose-900/60 w-full min-w-0">
+                        <button onclick="alert('Track Sent To DJ Booth! 🥂')" class="px-5 py-2 bg-gradient-to-r from-[#991b1b] to-[#b91c1c] text-white text-xs font-bold uppercase rounded-full tracking-wider cursor-pointer">Send</button>
                     </div>
                 </section>
 
             </main>
-
-            <!-- RIGHT COLUMN: THE CELEBRATION BAND -->
-            <div class="col-span-3 flex flex-col items-center justify-start pt-16 space-y-12 sticky top-4 h-[85vh] pointer-events-none z-20">
-                <!-- Tabla Musician -->
-                <svg class="w-[110%] h-auto filter drop-shadow-[0_10px_15px_rgba(0,0,0,0.7)]" viewBox="0 0 150 260" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="75" cy="45" r="18" fill="#fcd34d"/>
-                    <path d="M60,45 Q75,54 90,45" stroke="#1e293b" stroke-width="2" fill="none"/>
-                    <path d="M62,30 L88,30 L84,12 L66,12 Z" fill="#991b1b"/>
-                    <path d="M40,100 C40,100 25,180 20,250 L130,250 C125,180 110,100 110,100 Z" fill="#1e293b"/>
-                    <g id="live-tabla" transform="translate(42, 85)">
-                        <path d="M5,12 L61,12 C61,12 55,45 48,75 L38,125 L28,125 L18,75 C11,45 5,12 5,12 Z" fill="url(#premiumGold)" stroke="#92400e" stroke-width="1"/>
-                        <ellipse cx="33" cy="12" rx="28" ry="7" fill="#f8fafc" stroke="#475569"/>
-                    </g>
-                    <g id="live-tabla-arm"><path d="M105,105 C90,85 65,70 55,88" stroke="#fcd34d" stroke-width="8" stroke-linecap="round" fill="none"/></g>
-                </svg>
-
-                <!-- Mizmar Player -->
-                <svg class="w-full h-auto filter drop-shadow-[0_10px_15px_rgba(0,0,0,0.7)]" viewBox="0 0 150 260" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="75" cy="45" r="18" fill="#fcd34d"/>
-                    <ellipse cx="75" cy="30" rx="22" ry="8" fill="#ffffff"/>
-                    <path d="M40,100 L110,100 L125,250 L25,250 Z" fill="#0f172a"/>
-                    <g id="live-mizmar" transform="translate(75, 52) rotate(22)">
-                        <line x1="0" y1="0" x2="0" y2="80" stroke="#78350f" stroke-width="4.5"/>
-                        <path d="M-10,75 L10,75 L16,95 L-16,95 Z" fill="url(#premiumGold)"/>
-                    </g>
-                    <path d="M45,105 C55,90 75,75 80,70" stroke="#fcd34d" stroke-width="7" stroke-linecap="round" fill="none"/>
-                </svg>
-            </div>
-
+            
         </div>
     </div>
 
@@ -270,13 +273,12 @@
                 onComplete: () => {
                     curtainStage.remove();
                     mainBody.classList.remove('overflow-hidden', 'h-screen');
-                    // بنحول الـ pointer events لـ auto عشان الزراير تشتغل بعد فتح الستارة
                     megaFestivalPortal.classList.remove('pointer-events-none');
                     megaFestivalPortal.classList.add('pointer-events-auto');
                     
                     triggerContinuousFestivalAtmosphere();
-                    setupAllTypewriters(); // تشغيل التأثير هنا
-                    triggerConfettiExplosion();
+                    setupAllTypewriters(); 
+                    triggerMassiveConfettiExplosion(); 
                 }
             });
 
@@ -320,7 +322,7 @@
                 this.x = Math.random() * w;
                 this.y = h + 20;
                 this.emoji = emojis[Math.floor(Math.random() * emojis.length)];
-                this.size = Math.random() * 8 + 10;
+                this.size = Math.random() * 8 + 12; 
                 this.speedY = -(Math.random() * 0.8 + 0.3);
                 this.opacity = Math.random() * 0.4 + 0.1;
             }
@@ -332,15 +334,15 @@
             }
         }
 
-        for (let i = 0; i < 22; i++) { particlesArray.push(new Particle()); }
+        for (let i = 0; i < 25; i++) { particlesArray.push(new Particle()); }
         function renderLoop() {
             ctx.clearRect(0,0,w,h); particlesArray.forEach(p => { p.update(); p.draw(); });
             requestAnimationFrame(renderLoop);
         }
         renderLoop();
 
-        function triggerConfettiExplosion() {
-            confetti({ particleCount: 100, spread: 55, origin: { y: 0.6 }, colors: ['#e31837', '#d4af37', '#ffb7c5'] });
+        function triggerMassiveConfettiExplosion() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#e31837', '#d4af37', '#ffb7c5', '#ffd700'] });
         }
 
         // Countdown Logic
@@ -360,14 +362,14 @@
                 document.getElementById("minutes").innerText = Math.floor((gap % hour) / minute);
                 document.getElementById("seconds").innerText = Math.floor((gap % minute) / second);
             } else {
-                document.getElementById("mega-festival-portal").innerHTML = "<h2 class='text-2xl text-amber-400 font-script'>It's Party Time! 🥂</h2>";
+                document.getElementById("mega-festival-portal").innerHTML = "<h2 class='text-4xl text-amber-400 font-script text-center py-12 glow-gold'>It's Party Time! 🥂</h2>";
             }
         }
 
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // 1. ALL TEXT TYPEWRITER EFFECT
+        // TEXT TYPEWRITER EFFECT
         function setupAllTypewriters() {
             const textCopy = "WELCOME TO THE LUXURY BACHELORETTE CAMPAIGN";
             const targetElement = document.getElementById('typewriter-title');
@@ -380,13 +382,13 @@
             });
         }
 
-        // 2. SPIN THE WHEEL LOGIC
+        // SPIN THE WHEEL LOGIC
         let canSpin = true;
         function spinWheel() {
             if (!canSpin) return;
             canSpin = false;
             const wheel = document.getElementById('wheel');
-            const randomDeg = Math.floor(Math.random() * 360) + 1440; // 4 لّفات كاملة + زاوية عشوائية
+            const randomDeg = Math.floor(Math.random() * 360) + 1440; 
             wheel.style.transform = `rotate(${randomDeg}deg)`;
             
             setTimeout(() => {
@@ -396,29 +398,25 @@
             }, 4000);
         }
 
-        // 3. DANCE BATTLE VOTE
+        // DANCE BATTLE VOTE
         function vote(team) {
             const el = document.getElementById(`score-${team}`);
             el.innerText = parseInt(el.innerText) + 1;
-            triggerConfettiExplosion(); 
+            triggerMassiveConfettiExplosion(); 
         }
 
-        // 4. FIREWORKS AT THE END
+        // FIXED BOTTOM FIREWORKS: ضربة واحدة خاطفة وسريعة تختفي فوراً 
+        let isBottomFireworksFired = false;
         window.onscroll = function() {
-            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
-                confetti({
-                    particleCount: 150,
-                    spread: 70,
-                    origin: { y: 0.9 },
-                    colors: ['#ff0000', '#ffd700', '#ffffff']
-                });
-                const duration = 3 * 1000;
-                const end = Date.now() + duration;
-                (function frame() {
-                    confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff0000', '#ffd700'] });
-                    confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff0000', '#ffd700'] });
-                    if (Date.now() < end) requestAnimationFrame(frame);
-                }());
+            if (((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) && !isBottomFireworksFired) {
+                isBottomFireworksFired = true;
+                
+                // ضربتين خاطفتين من الجوانب في نفس الوقت وبيختفوا فوراً (No continuous loop)
+                confetti({ particleCount: 80, angle: 60, spread: 50, origin: { x: 0, y: 0.85 }, colors: ['#ff0033', '#ffd700', '#ffb7c5'] });
+                confetti({ particleCount: 80, angle: 120, spread: 50, origin: { x: 1, y: 0.85 }, colors: ['#ff0033', '#ffd700', '#ffb7c5'] });
+                
+                // إعادة التهيئة بعد ثانيتين لو المستخدم طلع ونزل تاني، بس مفيش أي قلق أو تطفيل مستمر على الشاشة
+                setTimeout(() => { isBottomFireworksFired = false; }, 2000);
             }
         };
     </script>
